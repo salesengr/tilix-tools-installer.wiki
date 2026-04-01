@@ -84,7 +84,7 @@ All 41+ tools organized by use-case. Install an entire category with one command
 ---
 
 ## Web Tools — `--web-tools`
-*4 tools | Menu: [38-41]*
+*5 tools | Menu: [38-42]*
 
 See [[Web Tools]] for full usage documentation.
 
@@ -94,6 +94,7 @@ See [[Web Tools]] for full usage documentation.
 | **Playwright** | Cross-browser automation (uses system Chrome) |
 | **Yandex Browser** | Chromium-based browser for Russian-language OSINT (amd64 only) |
 | **Tor Browser** | Anonymous browsing via Tor network |
+| **qTox** | Encrypted peer-to-peer chat client (Tox protocol) — no central servers |
 
 ---
 

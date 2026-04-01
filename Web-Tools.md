@@ -174,3 +174,21 @@ print(r.json())
 # Access .onion sites
 curl --socks5 localhost:9050 http://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion
 ```
+
+---
+
+## qTox
+
+Encrypted peer-to-peer chat client using the [Tox protocol](https://tox.chat). No central servers — all communication is end-to-end encrypted. Useful for secure comms during engagements.
+
+Installed via AppImage extraction (FUSE-free, container-compatible). The launcher automatically backgrounds the process so it doesn't block the terminal.
+
+```bash
+# Launch qTox (opens GUI, returns prompt immediately)
+qtox
+```
+
+**Install location:** `~/opt/qtox/squashfs-root/AppRun`
+**Launcher:** `~/.local/bin/qtox`
+
+> **Note:** Requires a display session (VNC). qTox will not open without `$DISPLAY` set.

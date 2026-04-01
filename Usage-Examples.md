@@ -193,6 +193,9 @@ with sync_playwright() as p:
 tor &
 sleep 5
 curl --socks5 localhost:9050 https://check.torproject.org/api/ip
+
+# Launch qTox (requires VNC/display, backgrounds automatically)
+qtox
 ```
 
 ---
