@@ -1,0 +1,1 @@
+"Full documentation lives in the docs/ folder and is versioned with each release."
