@@ -11,6 +11,7 @@
 ### Tools
 - [Tool Categories](Tool-Categories)
 - [Web Tools](Web-Tools)
+- [Usage Examples](Usage-Examples)
 
 ### Reference
 - [Disk Space & Performance](Disk-Space-and-Performance)

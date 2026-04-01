@@ -14,6 +14,7 @@ Welcome to the **tilix-tools-installer** wiki. This project provides a comprehen
 | [[Tool Categories]] | All 41+ tools organized by use-case |
 | [[CLI Reference]] | Command-line flags and options |
 | [[Web Tools]] | Chrome, SeleniumBase, Playwright, Yandex Browser, Tor Browser |
+| [[Usage Examples]] | Practical examples for every tool category |
 | [[Extending the Installer]] | How to add new tools |
 | [[Troubleshooting]] | Common issues and fixes |
 | [[Disk Space & Performance]] | Sizes, install times, optimization |
