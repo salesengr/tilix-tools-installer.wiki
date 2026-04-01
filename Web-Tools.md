@@ -6,7 +6,12 @@ Install all web tools at once:
 bash install_security_tools.sh --web-tools
 ```
 
-The Tilix image ships **Google Chrome 146** at `/usr/bin/google-chrome`. All web tools use it directly — no separate browser download needed.
+The Tilix image ships **Google Chrome** at `/usr/bin/google-chrome`. All web tools use it directly — no separate browser download needed.
+
+Check your version:
+```bash
+google-chrome --version
+```
 
 ---
 
