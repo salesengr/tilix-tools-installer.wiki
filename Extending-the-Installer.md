@@ -100,6 +100,53 @@ echo "  [38] mytool"
 
 ---
 
+## GUI Tool Launchers (nohup pattern)
+
+If your tool opens a GUI window or starts a web server rather than running as a CLI, create a detached launcher so it doesn't keep the terminal attached.
+
+**GUI window tools** (browsers, desktop apps):
+```bash
+cat > "$HOME/.local/bin/mytool" << 'WRAPPER'
+#!/usr/bin/env bash
+# mytool launcher — runs detached from terminal
+nohup /path/to/mytool-binary "$@" &>/dev/null &
+disown
+WRAPPER
+chmod +x "$HOME/.local/bin/mytool"
+```
+
+**Web server tools** (local HTTP UI — print URL and chrome command before detaching):
+```bash
+cat > "$HOME/.local/bin/mytool" << 'WRAPPER'
+#!/usr/bin/env bash
+MYTOOL_HOST="${MYTOOL_HOST:-127.0.0.1}"
+MYTOOL_PORT="${MYTOOL_PORT:-8080}"
+
+echo ""
+echo "Starting mytool web UI..."
+echo "  URL : http://${MYTOOL_HOST}:${MYTOOL_PORT}"
+echo ""
+echo "  Open in Chrome:"
+echo "  chrome http://${MYTOOL_HOST}:${MYTOOL_PORT}"
+echo ""
+
+nohup /path/to/mytool-binary --listen "${MYTOOL_HOST}:${MYTOOL_PORT}" "$@" &>/dev/null &
+MYTOOL_PID=$!
+disown
+
+echo "mytool started (PID ${MYTOOL_PID})"
+echo "To stop: kill ${MYTOOL_PID}  or  pkill -f mytool-binary"
+echo ""
+WRAPPER
+chmod +x "$HOME/.local/bin/mytool"
+```
+
+Set `TOOL_INSTALL_LOCATION` to the wrapper path (`$HOME/.local/bin/mytool`) and point `is_installed()` at the wrapper so verification reflects the full setup.
+
+For full details see [versioned docs — GUI Tool Launchers](https://github.com/salesengr/tilix-tools-installer/blob/main/docs/EXTENDING_THE_SCRIPT.md#gui-tool-launchers-nohup-pattern).
+
+---
+
 ## Testing
 
 ```bash

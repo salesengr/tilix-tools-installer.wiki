@@ -21,9 +21,9 @@ socialscan john_doe target@example.com
 theHarvester -d example.com -b google,bing,linkedin -l 200
 theHarvester -d example.com -b all -f results.html
 
-# Automated OSINT collection (web UI on port 5001)
-spiderfoot -l 127.0.0.1:5001
-spiderfoot -s example.com -t INTERNET_NAME -o /tmp/results.json
+# Automated OSINT collection (web UI — backgrounds automatically)
+spiderfoot                                    # starts server, prints: chrome http://127.0.0.1:5001
+SF_PORT=8080 spiderfoot                       # custom port
 
 # Fast web crawler
 photon -u https://example.com -o /tmp/photon-output --depth 2
@@ -169,10 +169,16 @@ aria2c --continue=true https://example.com/large.iso  # resume
 See [[Web Tools]] for full browser automation documentation.
 
 ```bash
-# Check Chrome version
-google-chrome --version
+# GUI launchers — all background automatically (require VNC/display)
+chrome                                        # launch Chrome detached
+chrome https://example.com                   # open URL in Chrome
+yandex-browser                               # launch Yandex Browser detached
+tor-browser                                  # launch Tor Browser detached
+qtox                                         # launch qTox detached
+spiderfoot                                   # start SpiderFoot web UI → chrome http://127.0.0.1:5001
 
-# Launch Chrome headless
+# Chrome headless (no display required)
+google-chrome --version
 google-chrome --headless --no-sandbox --screenshot=/tmp/shot.png https://example.com
 
 # SeleniumBase quick screenshot
@@ -189,13 +195,10 @@ with sync_playwright() as p:
     browser.close()
 "
 
-# Check Tor exit IP
+# Check Tor exit IP (programmatic — no GUI needed)
 tor &
 sleep 5
 curl --socks5 localhost:9050 https://check.torproject.org/api/ip
-
-# Launch qTox (requires VNC/display, backgrounds automatically)
-qtox
 ```
 
 ---

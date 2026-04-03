@@ -15,21 +15,32 @@ google-chrome --version
 
 ---
 
-## Launching Chrome Directly
+## Launching Chrome
+
+The `chrome` wrapper launches Chrome detached from the terminal — the shell prompt returns immediately and Chrome runs as an independent process.
 
 ```bash
-# Headless (no display required)
-google-chrome --headless --no-sandbox --disable-dev-shm-usage --dump-dom https://example.com
+# Launch Chrome detached (requires VNC/display)
+chrome
 
-# Screenshot
+# Open a specific URL
+chrome https://example.com
+```
+
+For headless use (automation, no display required), use the system binary directly:
+
+```bash
+# Headless screenshot
 google-chrome --headless --no-sandbox --screenshot=/tmp/screenshot.png https://example.com
+
+# Headless DOM dump
+google-chrome --headless --no-sandbox --disable-dev-shm-usage --dump-dom https://example.com
 
 # With persistent session
 google-chrome --headless --no-sandbox --user-data-dir=/tmp/chrome-session https://example.com
-
-# Interactive (requires VNC/display session)
-google-chrome
 ```
+
+**Launchers:** `~/.local/bin/chrome` (detached) | `/usr/bin/google-chrome` (direct, for automation)
 
 ---
 
@@ -121,9 +132,11 @@ with sync_playwright() as p:
 
 Chromium-based browser for Russian-language OSINT. **amd64 only.**
 
+The `yandex-browser` wrapper launches detached from the terminal using `nohup` + `disown`.
+
 ```bash
-# Launch (requires VNC/display)
-yandex-browser-beta
+# Launch detached (requires VNC/display)
+yandex-browser
 
 # Headless via Selenium
 python3 -c "
@@ -152,12 +165,11 @@ driver.quit()
 
 Anonymous browsing via the Tor network for dark web OSINT.
 
-```bash
-# Launch (requires VNC/display)
-tor-browser
+The `tor-browser` launcher uses Tor's built-in `--detach` flag to separate from the terminal automatically.
 
-# Run detached (background)
-~/opt/tor-browser/Browser/start-tor-browser --detach
+```bash
+# Launch detached (requires VNC/display)
+tor-browser
 
 # Use Tor as SOCKS5 proxy (Tor daemon must be running)
 tor &
@@ -174,6 +186,32 @@ print(r.json())
 # Access .onion sites
 curl --socks5 localhost:9050 http://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion
 ```
+
+---
+
+## SpiderFoot
+
+Automated OSINT collection platform with a web-based UI. The `spiderfoot` launcher starts the web server detached from the terminal, prints the URL, and shows the `chrome` command to open it.
+
+```bash
+# Start SpiderFoot web UI (backgrounds automatically)
+spiderfoot
+# Output:
+#   URL : http://127.0.0.1:5001
+#   Open in Chrome:
+#   chrome http://127.0.0.1:5001
+
+# Custom port
+SF_PORT=8080 spiderfoot
+
+# Stop SpiderFoot
+pkill -f sf.py
+```
+
+**Install location:** `~/opt/src/spiderfoot/`
+**Launcher:** `~/.local/bin/spiderfoot`
+
+> **Note:** Requires a display session (VNC) only if you open Chrome to the UI. The SpiderFoot server itself runs headless.
 
 ---
 
