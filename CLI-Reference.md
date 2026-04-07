@@ -16,7 +16,7 @@ bash install_security_tools.sh --domain-tools      # Domain & Subdomain Enum (3 
 bash install_security_tools.sh --recon-tools       # Active Recon & Scanning (4 tools)
 bash install_security_tools.sh --cti-tools         # Cyber Threat Intelligence (5 tools)
 bash install_security_tools.sh --utility-tools     # Utilities (6 tools)
-bash install_security_tools.sh --web-tools         # Web Tools (4 tools)
+bash install_security_tools.sh --web-tools         # Web Tools (5 tools)
 bash install_security_tools.sh all                 # Install everything
 ```
 

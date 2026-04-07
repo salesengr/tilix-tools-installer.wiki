@@ -77,8 +77,8 @@ The interactive menu organizes tools by use-case:
 [26-30] Cyber Threat Intelligence
 [31]    Security Testing
 [32-37] Utilities
-[38-41] Web Tools
-[42-48] Bulk Install
+[38-42] Web Tools
+[43-49] Bulk Install
 ```
 
 Enter tool numbers (comma-separated) or use bulk options to install entire categories.

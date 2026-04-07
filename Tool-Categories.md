@@ -1,6 +1,6 @@
 # Tool Categories
 
-All 41+ tools organized by use-case. Install an entire category with one command.
+All 36 tools organized by use-case. Install an entire category with one command.
 
 ---
 
@@ -99,14 +99,14 @@ See [[Web Tools]] for full usage documentation.
 ---
 
 ## Bulk Install Options
-*Menu: [42-48]*
+*Menu: [43-48]*
 
 | Option | Installs |
 |--------|----------|
-| `[42]` `--osint-tools` | All Passive OSINT |
-| `[43]` `--domain-tools` | All Domain/Subdomain |
-| `[44]` `--recon-tools` | All Active Recon |
-| `[45]` `--cti-tools` | All CTI |
-| `[46]` `--utility-tools` | All Utilities |
-| `[47]` `--web-tools` | All Web Tools |
-| `[48]` | Install Everything |
+| `[43]` `--osint-tools` | All Passive OSINT |
+| `[44]` `--domain-tools` | All Domain/Subdomain |
+| `[45]` `--recon-tools` | All Active Recon |
+| `[46]` `--cti-tools` | All CTI |
+| `[47]` `--utility-tools` | All Utilities |
+| `[48]` `--web-tools` | All Web Tools |
+| `[49]` `all` | Install Everything |
