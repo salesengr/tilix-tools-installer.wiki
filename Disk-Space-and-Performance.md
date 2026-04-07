@@ -1,6 +1,6 @@
 # Disk Space & Performance
 
-## Install Times (v1.4.1)
+## Install Times (v1.4.2)
 
 Pre-built binaries are used where available — most tools install in seconds, not minutes.
 
