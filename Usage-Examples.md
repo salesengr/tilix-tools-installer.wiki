@@ -195,6 +195,11 @@ with sync_playwright() as p:
     browser.close()
 "
 
+# News Spider — capture screenshots of news sites (requires: playwright install chromium)
+python3 scripts/news_spider_playwright.py --site bbc --max-pages 2
+python3 scripts/news_spider_playwright.py --site nikkei --output-pdf --output-mhtml
+python3 scripts/news_spider_playwright.py --site google-news --dry-run
+
 # Check Tor exit IP (programmatic — no GUI needed)
 tor &
 sleep 5

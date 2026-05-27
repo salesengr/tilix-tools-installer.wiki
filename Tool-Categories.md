@@ -91,7 +91,7 @@ See [[Web Tools]] for full usage documentation.
 | Tool | Description |
 |------|-------------|
 | **SeleniumBase** | Browser automation with UC/CDP modes for bypassing bot-detection |
-| **Playwright** | Cross-browser automation (uses system Chrome) |
+| **Playwright** | Cross-browser automation; includes news spider script for capturing news sites |
 | **Yandex Browser** | Chromium-based browser for Russian-language OSINT (amd64 only) |
 | **Tor Browser** | Anonymous browsing via Tor network |
 | **qTox** | Encrypted peer-to-peer chat client (Tox protocol) — no central servers |

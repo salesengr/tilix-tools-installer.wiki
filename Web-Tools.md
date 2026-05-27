@@ -86,6 +86,8 @@ sbase get https://example.com --headless -o screenshot.png
 
 Cross-browser automation. Uses system Chrome via `executable_path` — no 620MB browser download.
 
+> **For the news spider script:** Run `playwright install chromium` after installation to download the standalone Chromium binary used by `scripts/news_spider_playwright.py`. The basic examples below use `executable_path='/usr/bin/google-chrome'` (system Chrome, no download needed), but the news spider launches its own Chromium.
+
 ```bash
 # Basic page fetch
 python3 -c "
@@ -165,7 +167,7 @@ driver.quit()
 
 Anonymous browsing via the Tor network for dark web OSINT.
 
-The `tor-browser` launcher uses Tor's built-in `--detach` flag to separate from the terminal automatically.
+The `tor-browser` launcher launches detached using `nohup` + `disown`; checks that the binary is present and `DISPLAY` is set before launching.
 
 ```bash
 # Launch detached (requires VNC/display)
@@ -230,3 +232,37 @@ qtox
 **Launcher:** `~/.local/bin/qtox`
 
 > **Note:** Requires a display session (VNC). qTox will not open without `$DISPLAY` set.
+
+---
+
+## News Spider (Playwright)
+
+A local-browser news spider that captures screenshots, PDFs, and MHTML snapshots of news sites. Runs Playwright's own Chromium (not system Chrome) — requires `playwright install chromium` after installation.
+
+```bash
+# Install Playwright and download Chromium
+bash install_security_tools.sh playwright
+playwright install chromium
+
+# Dry run — see what would be captured without opening a browser
+python3 scripts/news_spider_playwright.py --site bbc --dry-run
+
+# Capture BBC News index + 2 articles (screenshots)
+python3 scripts/news_spider_playwright.py --site bbc --max-pages 2
+
+# Capture with PDF and MHTML for offline use
+python3 scripts/news_spider_playwright.py --site nikkei --output-pdf --output-mhtml
+
+# Capture Google News
+python3 scripts/news_spider_playwright.py --site google-news --max-pages 5
+
+# Custom site
+python3 scripts/news_spider_playwright.py \
+    --url https://apnews.com \
+    --include-pattern "/article/[a-z0-9-]+"
+```
+
+**Output:** `output/<site>/mm-dd-yyyy-HH-MM/` — timestamped folder with `<slug>.png`, `<slug>.pdf`, `<slug>.mhtml`, `summary.txt`, and `run.log` for debugging.
+
+**Working presets:** `bbc`, `nikkei`, `google-news`
+**Note:** `reuters` is included but blocked by Cloudflare from datacenter IPs — use the Silo harvester for Reuters.
