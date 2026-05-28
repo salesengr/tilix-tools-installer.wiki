@@ -32,7 +32,7 @@ photon -u https://example.com -o /tmp/photon-output --depth 2
 wappalyzer https://example.com
 wappalyzer https://example.com --json
 
-# Email breach hunting
+# Requires API key setup: configure ~/.config/h8mail.ini
 h8mail -t victim@example.com
 h8mail -t targets.txt -o results.csv
 
@@ -100,13 +100,13 @@ nuclei -l targets.txt -t exposures/ -o results.txt
 ## Cyber Threat Intelligence
 
 ```bash
-# Shodan device search
+# Requires API key setup: shodan init <key>  (https://account.shodan.io)
 shodan info                              # account info
 shodan search "apache country:US"
 shodan host 8.8.8.8
 shodan count "port:22 country:DE"
 
-# Censys internet scanning data
+# Requires API key setup: censys config  (https://search.censys.io/account/api)
 censys search "443.https.tls.certificate.parsed.names: example.com"
 censys view ipv4 8.8.8.8
 
@@ -119,7 +119,7 @@ trufflehog git https://github.com/owner/repo
 trufflehog filesystem /path/to/directory
 trufflehog git --branch main https://github.com/owner/repo
 
-# VirusTotal CLI
+# Requires API key setup: vt init  (https://www.virustotal.com/gui/my-apikey)
 vt file <sha256>
 vt url https://suspicious-site.com
 vt search "p:5+ type:peexe fs:2023-01-01+"
