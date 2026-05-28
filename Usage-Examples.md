@@ -50,6 +50,10 @@ subfinder -d example.com -o subdomains.txt -silent
 
 # GitHub reconnaissance
 git-hound --search-query "example.com api key"
+
+# Passive subdomain enumeration (OWASP)
+amass enum -passive -d example.com
+amass enum -passive -d example.com -o subdomains.txt
 ```
 
 ---

@@ -1,11 +1,11 @@
 # Tool Categories
 
-All 36 tools organized by use-case. Install an entire category with one command.
+All 37 tools organized by use-case. Install an entire category with one command.
 
 ---
 
 ## Passive OSINT — `--osint-tools`
-*12 tools | Menu: [7-18]*
+*13 tools | Menu: [7-19]*
 
 | Tool | Description |
 |------|-------------|
@@ -21,11 +21,12 @@ All 36 tools organized by use-case. Install an entire category with one command.
 | **assetfinder** | Domain and subdomain discovery |
 | **subfinder** | Passive subdomain discovery |
 | **git-hound** | GitHub reconnaissance |
+| **amass** | In-depth passive subdomain enumeration (OWASP) |
 
 ---
 
 ## Domain & Subdomain Enumeration — `--domain-tools`
-*3 tools | Menu: [19-21]*
+*3 tools | Menu: [20-22]*
 
 | Tool | Description |
 |------|-------------|
@@ -36,7 +37,7 @@ All 36 tools organized by use-case. Install an entire category with one command.
 ---
 
 ## Active Recon & Scanning — `--recon-tools`
-*4 tools | Menu: [22-25]*
+*4 tools | Menu: [23-26]*
 
 | Tool | Description |
 |------|-------------|
@@ -48,7 +49,7 @@ All 36 tools organized by use-case. Install an entire category with one command.
 ---
 
 ## Cyber Threat Intelligence — `--cti-tools`
-*5 tools | Menu: [26-30]*
+*5 tools | Menu: [27-31]*
 
 | Tool | Description |
 |------|-------------|
@@ -61,7 +62,7 @@ All 36 tools organized by use-case. Install an entire category with one command.
 ---
 
 ## Security Testing
-*1 tool | Menu: [31]*
+*1 tool | Menu: [32]*
 
 | Tool | Description |
 |------|-------------|
@@ -70,7 +71,7 @@ All 36 tools organized by use-case. Install an entire category with one command.
 ---
 
 ## Utilities — `--utility-tools`
-*6 tools | Menu: [32-37]*
+*6 tools | Menu: [33-38]*
 
 | Tool | Binary | Description |
 |------|--------|-------------|
@@ -84,7 +85,7 @@ All 36 tools organized by use-case. Install an entire category with one command.
 ---
 
 ## Web Tools — `--web-tools`
-*5 tools | Menu: [38-42]*
+*5 tools | Menu: [39-43]*
 
 See [[Web Tools]] for full usage documentation.
 
@@ -99,14 +100,14 @@ See [[Web Tools]] for full usage documentation.
 ---
 
 ## Bulk Install Options
-*Menu: [43-48]*
+*Menu: [44-50]*
 
 | Option | Installs |
 |--------|----------|
-| `[43]` `--osint-tools` | All Passive OSINT |
-| `[44]` `--domain-tools` | All Domain/Subdomain |
-| `[45]` `--recon-tools` | All Active Recon |
-| `[46]` `--cti-tools` | All CTI |
-| `[47]` `--utility-tools` | All Utilities |
-| `[48]` `--web-tools` | All Web Tools |
-| `[49]` `all` | Install Everything |
+| `[44]` `--osint-tools` | All Passive OSINT |
+| `[45]` `--domain-tools` | All Domain/Subdomain |
+| `[46]` `--recon-tools` | All Active Recon |
+| `[47]` `--cti-tools` | All CTI |
+| `[48]` `--utility-tools` | All Utilities |
+| `[49]` `--web-tools` | All Web Tools |
+| `[50]` `all` | Install Everything |
