@@ -154,10 +154,10 @@ sd 'old_text' 'new_text' file.txt
 sd -p 'foo(\w+)' 'bar$1' *.txt         # regex with capture groups
 echo "hello world" | sd "world" "earth"
 
-# dog — DNS client
-dog example.com
-dog example.com MX
-dog @8.8.8.8 example.com AAAA
+# doggo — DNS client
+doggo example.com
+doggo example.com MX
+doggo @8.8.8.8 example.com AAAA
 
 # aria2 — multi-protocol downloader
 aria2c https://example.com/file.iso

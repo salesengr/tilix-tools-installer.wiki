@@ -71,14 +71,14 @@ The interactive menu organizes tools by use-case:
 
 ```
 [1-6]   Build Tools & Runtimes
-[7-18]  Passive OSINT
-[19-21] Domain & Subdomain Enumeration
-[22-25] Active Recon & Scanning
-[26-30] Cyber Threat Intelligence
-[31]    Security Testing
-[32-37] Utilities
-[38-42] Web Tools
-[43-49] Bulk Install
+[7-19]  Passive OSINT
+[20-22] Domain & Subdomain Enumeration
+[23-26] Active Recon & Scanning
+[27-31] Cyber Threat Intelligence
+[32]    Security Testing
+[33-38] Utilities
+[39-43] Web Tools
+[44-50] Bulk Install
 ```
 
 Enter tool numbers (comma-separated) or use bulk options to install entire categories.

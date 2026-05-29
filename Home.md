@@ -2,7 +2,7 @@
 
 Welcome to the **tilix-tools-installer** wiki. This project provides a comprehensive, user-space installation system for OSINT/CTI/PenTest security tools — no sudo required.
 
-**Current Version:** v1.4.3 | **Release Date:** May 27, 2026
+**Current Version:** v1.5.0 | **Release Date:** May 29, 2026
 
 ---
 
@@ -11,7 +11,7 @@ Welcome to the **tilix-tools-installer** wiki. This project provides a comprehen
 | Page | Description |
 |------|-------------|
 | [[Getting Started]] | Quick install and first run |
-| [[Tool Categories]] | All 36 tools organized by use-case |
+| [[Tool Categories]] | All 37 tools organized by use-case |
 | [[CLI Reference]] | Command-line flags and options |
 | [[Web Tools]] | Chrome, SeleniumBase, Playwright, Yandex Browser, Tor Browser, qTox, SpiderFoot |
 | [[Usage Examples]] | Practical examples for every tool category |
@@ -42,7 +42,7 @@ bash install_security_tools.sh --web-tools
 
 | Category | Tools | Flag |
 |----------|-------|------|
-| Passive OSINT | 12 tools | `--osint-tools` |
+| Passive OSINT | 13 tools | `--osint-tools` |
 | Domain & Subdomain Enum | 3 tools | `--domain-tools` |
 | Active Recon & Scanning | 4 tools | `--recon-tools` |
 | Cyber Threat Intelligence | 5 tools | `--cti-tools` |

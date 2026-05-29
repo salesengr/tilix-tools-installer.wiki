@@ -79,7 +79,7 @@ All 37 tools organized by use-case. Install an entire category with one command.
 | **fd** | `fd` | Fast file finder |
 | **bat** | `bat` | Cat with syntax highlighting |
 | **sd** | `sd` | Intuitive find & replace |
-| **dog** | `dog` | Modern DNS client |
+| **doggo** | `doggo` | Modern DNS client (replaces archived dog) |
 | **aria2** | `aria2c` | Multi-protocol download utility |
 
 ---
