@@ -20,7 +20,7 @@ google-chrome --version
 The `chrome` wrapper uses `nohup` + `disown` internally — the shell prompt returns immediately and Chrome runs as an independent background process. **You do not need to add `&` or `nohup` yourself.**
 
 ```bash
-# Launch Chrome (VNC/display required — prompt returns immediately)
+# Launch Chrome (prompt returns immediately)
 chrome
 
 # Open a specific URL in the background
@@ -30,7 +30,7 @@ chrome https://example.com
 chrome https://example.com https://google.com
 ```
 
-> **Note:** `chrome` requires an active display session (VNC). If `$DISPLAY` is not set, the command will exit with an error. For headless automation, use `google-chrome --headless` instead (see below).
+> **Note:** `chrome` requires `$DISPLAY` to be set. If it is not set, the command will exit with an error. For headless automation, use `google-chrome --headless` instead (see below).
 
 For headless use (automation, no display required), use the system binary directly:
 
@@ -144,14 +144,14 @@ The `yandex-browser` wrapper uses `nohup` + `disown` — the prompt returns imme
 **Install location (v1.5.0+):** `~/opt/yandex-browser/opt/yandex/browser/yandex-browser`
 
 ```bash
-# Launch detached (VNC/display required — prompt returns immediately)
+# Launch detached (prompt returns immediately)
 yandex-browser
 
 # Open a specific URL
 yandex-browser https://yandex.ru/search/?text=osint
 ```
 
-> **Note:** Requires an active VNC display session. If `$DISPLAY` is not set, the launcher prints an error and exits.
+> **Note:** Requires `$DISPLAY` to be set. If it is not set, the launcher prints an error and exits.
 
 For headless automation, use the extracted binary path directly (v1.5.0+ install path):
 
@@ -186,25 +186,25 @@ driver.quit()
 Anonymous browsing via the Tor network for dark web OSINT.
 
 > **Two separate use cases — choose the right one:**
-> - **`tor-browser`** — launches the full Tor Browser GUI (requires VNC display)
+> - **`tor-browser`** — launches the full Tor Browser GUI (requires `$DISPLAY`)
 > - **Tor daemon + SOCKS5** — headless proxy for `curl`/`python3` (no display needed)
 
-### GUI Browser (requires VNC)
+### GUI Browser
 
 The `tor-browser` wrapper uses `nohup` + `disown` — the prompt returns immediately. It checks that the Tor Browser is installed and `$DISPLAY` is set before launching.
 
 ```bash
-# Launch Tor Browser GUI (VNC/display required — prompt returns immediately)
+# Launch Tor Browser GUI (prompt returns immediately)
 tor-browser
 ```
 
-> **Note:** If `$DISPLAY` is not set (no VNC session), the launcher prints an error and exits. This is expected in headless containers — use the SOCKS5 proxy approach below instead.
+> **Note:** Requires `$DISPLAY` to be set. If it is not, the launcher prints an error and exits — use the SOCKS5 proxy approach below instead.
 
 **Install location:** `~/opt/tor-browser/Browser/start-tor-browser`
 
 ### Headless Tor Proxy (no display needed)
 
-Use the `tor` daemon as a SOCKS5 proxy — this works without a display session:
+Use the `tor` daemon as a SOCKS5 proxy — this works without a display:
 
 ```bash
 # Start Tor daemon in background
@@ -253,7 +253,7 @@ pkill -f sf.py
 **Install location:** `~/opt/src/spiderfoot/`
 **Launcher:** `~/.local/bin/spiderfoot`
 
-> **Note:** Requires a display session (VNC) only if you open Chrome to the UI. The SpiderFoot server itself runs headless.
+> **Note:** The SpiderFoot server runs headless. Opening the UI in Chrome requires `$DISPLAY` to be set.
 
 ---
 
@@ -271,7 +271,7 @@ qtox
 **Install location:** `~/opt/qtox/squashfs-root/AppRun`
 **Launcher:** `~/.local/bin/qtox`
 
-> **Note:** Requires a display session (VNC). qTox will not open without `$DISPLAY` set.
+> **Note:** Requires `$DISPLAY` to be set. qTox will not open without it.
 
 ---
 
