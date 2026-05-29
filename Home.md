@@ -2,7 +2,7 @@
 
 Welcome to the **tilix-tools-installer** wiki. This project provides a comprehensive, user-space installation system for OSINT/CTI/PenTest security tools — no sudo required.
 
-**Current Version:** v1.5.0 | **Release Date:** May 29, 2026
+**Current Version:** v1.5.2 | **Release Date:** May 29, 2026
 
 ---
 

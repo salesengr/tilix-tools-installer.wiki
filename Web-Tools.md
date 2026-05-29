@@ -185,6 +185,8 @@ driver.quit()
 
 Anonymous browsing via the Tor network for dark web OSINT.
 
+> **Version:** Pinned to **14.0.7** (Firefox 128.8.0esr) from `archive.torproject.org`. Tor Browser 15.x introduced wasm sandboxing that crashes immediately in rootless containers due to seccomp policy restrictions; 14.0.7 is the last stable release without this issue.
+
 > **Two separate use cases — choose the right one:**
 > - **`tor-browser`** — launches the full Tor Browser GUI (requires `$DISPLAY`)
 > - **Tor daemon + SOCKS5** — headless proxy for `curl`/`python3` (no display needed)
