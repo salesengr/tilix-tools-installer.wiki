@@ -17,15 +17,20 @@ google-chrome --version
 
 ## Launching Chrome
 
-The `chrome` wrapper launches Chrome detached from the terminal — the shell prompt returns immediately and Chrome runs as an independent process.
+The `chrome` wrapper uses `nohup` + `disown` internally — the shell prompt returns immediately and Chrome runs as an independent background process. **You do not need to add `&` or `nohup` yourself.**
 
 ```bash
-# Launch Chrome detached (requires VNC/display)
+# Launch Chrome (VNC/display required — prompt returns immediately)
 chrome
 
-# Open a specific URL
+# Open a specific URL in the background
 chrome https://example.com
+
+# Open multiple tabs
+chrome https://example.com https://google.com
 ```
+
+> **Note:** `chrome` requires an active display session (VNC). If `$DISPLAY` is not set, the command will exit with an error. For headless automation, use `google-chrome --headless` instead (see below).
 
 For headless use (automation, no display required), use the system binary directly:
 
@@ -134,18 +139,31 @@ with sync_playwright() as p:
 
 Chromium-based browser for Russian-language OSINT. **amd64 only.**
 
-The `yandex-browser` wrapper launches detached from the terminal using `nohup` + `disown`.
+The `yandex-browser` wrapper uses `nohup` + `disown` — the prompt returns immediately. It checks that the binary is present and `$DISPLAY` is set before launching.
+
+**Install location (v1.5.0+):** `~/opt/yandex-browser/opt/yandex/browser/yandex-browser`
 
 ```bash
-# Launch detached (requires VNC/display)
+# Launch detached (VNC/display required — prompt returns immediately)
 yandex-browser
 
-# Headless via Selenium
+# Open a specific URL
+yandex-browser https://yandex.ru/search/?text=osint
+```
+
+> **Note:** Requires an active VNC display session. If `$DISPLAY` is not set, the launcher prints an error and exits.
+
+For headless automation, use the extracted binary path directly (v1.5.0+ install path):
+
+```bash
+# Headless via Selenium (use the correct binary path for v1.5.0+)
 python3 -c "
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
+import os
 opts = Options()
-opts.binary_location = '/usr/bin/yandex-browser-beta'
+# v1.5.0+ installs Yandex to ~/opt/yandex-browser
+opts.binary_location = os.path.expanduser('~/opt/yandex-browser/opt/yandex/browser/yandex-browser')
 opts.add_argument('--headless')
 opts.add_argument('--no-sandbox')
 opts.add_argument('--disable-dev-shm-usage')
@@ -167,14 +185,33 @@ driver.quit()
 
 Anonymous browsing via the Tor network for dark web OSINT.
 
-The `tor-browser` launcher launches detached using `nohup` + `disown`; checks that the binary is present and `DISPLAY` is set before launching.
+> **Two separate use cases — choose the right one:**
+> - **`tor-browser`** — launches the full Tor Browser GUI (requires VNC display)
+> - **Tor daemon + SOCKS5** — headless proxy for `curl`/`python3` (no display needed)
+
+### GUI Browser (requires VNC)
+
+The `tor-browser` wrapper uses `nohup` + `disown` — the prompt returns immediately. It checks that the Tor Browser is installed and `$DISPLAY` is set before launching.
 
 ```bash
-# Launch detached (requires VNC/display)
+# Launch Tor Browser GUI (VNC/display required — prompt returns immediately)
 tor-browser
+```
 
-# Use Tor as SOCKS5 proxy (Tor daemon must be running)
+> **Note:** If `$DISPLAY` is not set (no VNC session), the launcher prints an error and exits. This is expected in headless containers — use the SOCKS5 proxy approach below instead.
+
+**Install location:** `~/opt/tor-browser/Browser/start-tor-browser`
+
+### Headless Tor Proxy (no display needed)
+
+Use the `tor` daemon as a SOCKS5 proxy — this works without a display session:
+
+```bash
+# Start Tor daemon in background
 tor &
+sleep 5  # wait for Tor to establish circuits
+
+# Check your Tor exit IP
 curl --socks5 localhost:9050 https://check.torproject.org/api/ip
 
 # Python requests via Tor
@@ -187,6 +224,9 @@ print(r.json())
 
 # Access .onion sites
 curl --socks5 localhost:9050 http://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion
+
+# Stop Tor daemon when done
+pkill tor
 ```
 
 ---
