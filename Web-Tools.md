@@ -307,4 +307,64 @@ python3 scripts/news_spider_playwright.py \
 **Output:** `output/<site>/mm-dd-yyyy-HH-MM/` — timestamped folder with `<slug>.png`, `<slug>.pdf`, `<slug>.mhtml`, `summary.txt`, and `run.log` for debugging.
 
 **Working presets:** `bbc`, `nikkei`, `google-news`
-**Note:** `reuters` is included but blocked by Cloudflare from datacenter IPs — use the Silo harvester for Reuters.
+**Note:** `reuters` is included but blocked by Cloudflare from datacenter IPs — use `news_spider_seleniumbase.py` instead.
+
+---
+
+## News Spider (SeleniumBase UC Mode)
+
+A SeleniumBase UC mode spider for bot-protected news sites — the complement to the Playwright spider. Uses undetected-chromedriver to bypass Cloudflare and similar bot detection. Captures are sequential (UC mode requires browser restarts between sessions).
+
+**Working presets:** `reuters`, `tass`
+
+```bash
+# Install prerequisites
+bash install_security_tools.sh seleniumbase
+
+# Dry run — see what would be captured without opening a browser
+python3 scripts/news_spider_seleniumbase.py --site reuters --dry-run
+
+# Capture Reuters articles (screenshots)
+python3 scripts/news_spider_seleniumbase.py --site reuters --max-pages 3
+
+# Capture TASS with PDFs
+python3 scripts/news_spider_seleniumbase.py --site tass --output-pdf
+
+# Custom site
+python3 scripts/news_spider_seleniumbase.py \
+    --url https://example.com \
+    --include-pattern "/article/[a-z0-9-]+"
+```
+
+**Output:** `output/<site>/mm-dd-yyyy-HH-MM/` — timestamped folder with `<slug>.png`, `<slug>.pdf`, `summary.txt`, and `run.log`.
+
+---
+
+## browser-harness
+
+LLM-to-Chrome CDP harness for AI-driven browser automation. Connects to the user's running Chrome via CDP; no separate browser launch needed.
+
+```bash
+bash install_security_tools.sh browser_harness
+```
+
+**Install location:** `~/opt/browser-harness` (editable `uv` install)
+**Entry point:** `browser-harness` (on `PATH`)
+
+```bash
+# Basic usage — heredoc form prevents shell quote mangling
+browser-harness <<'PY'
+new_tab("https://example.com")
+wait_for_load()
+print(page_info())
+PY
+
+# Screenshot
+browser-harness <<'PY'
+new_tab("https://example.com")
+wait_for_load()
+capture_screenshot("/tmp/shot.png")
+PY
+```
+
+> **Note:** Requires a running Chrome instance with remote debugging enabled. If Claude Code is installed, `browser-harness` registers its `SKILL.md` automatically at install time — see the browser-harness skill for full CDP usage patterns.

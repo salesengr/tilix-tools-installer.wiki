@@ -1,6 +1,6 @@
 # Disk Space & Performance
 
-## Install Times (v1.4.2)
+## Install Times (v1.6.0)
 
 Pre-built binaries are used where available — most tools install in seconds, not minutes.
 
@@ -32,7 +32,7 @@ Pre-built binaries are used where available — most tools install in seconds, n
 **Key savings vs older versions:**
 - No Python virtualenv: saves ~420MB
 - System Node instead of tarball: saves ~169MB
-- Playwright uses system Chrome: saves ~620MB
+- Playwright Chromium download: ~300MB (was ~620MB before v1.6.0 when system Chrome was used)
 
 ---
 

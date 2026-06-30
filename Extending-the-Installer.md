@@ -31,7 +31,7 @@ TOOL_INSTALL_LOCATION[mytool]="$HOME/.local/bin/mytool"
 Add to the appropriate use-case array:
 
 ```bash
-UTILITY_TOOLS=("ripgrep" "fd" "bat" "sd" "dog" "aria2" "mytool")
+UTILITY_TOOLS=("ripgrep" "fd" "bat" "sd" "doggo" "aria2" "mytool")
 ```
 
 ---

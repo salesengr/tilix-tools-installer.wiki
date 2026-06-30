@@ -1,6 +1,6 @@
 # Tool Categories
 
-All 37 tools organized by use-case. Install an entire category with one command.
+All 38 tools organized by use-case. Install an entire category with one command.
 
 ---
 
@@ -85,7 +85,7 @@ All 37 tools organized by use-case. Install an entire category with one command.
 ---
 
 ## Web Tools — `--web-tools`
-*5 tools | Menu: [39-43]*
+*6 tools | Menu: [39-44]*
 
 See [[Web Tools]] for full usage documentation.
 
@@ -96,18 +96,19 @@ See [[Web Tools]] for full usage documentation.
 | **Yandex Browser** | Chromium-based browser for Russian-language OSINT (amd64 only) |
 | **Tor Browser** | Anonymous browsing via Tor network |
 | **qTox** | Encrypted peer-to-peer chat client (Tox protocol) — no central servers |
+| **browser-harness** | LLM-to-Chrome CDP harness for AI-driven browser automation |
 
 ---
 
 ## Bulk Install Options
-*Menu: [44-50]*
+*Menu: [45-51]*
 
 | Option | Installs |
 |--------|----------|
-| `[44]` `--osint-tools` | All Passive OSINT |
-| `[45]` `--domain-tools` | All Domain/Subdomain |
-| `[46]` `--recon-tools` | All Active Recon |
-| `[47]` `--cti-tools` | All CTI |
-| `[48]` `--utility-tools` | All Utilities |
-| `[49]` `--web-tools` | All Web Tools |
-| `[50]` `all` | Install Everything |
+| `[45]` `--osint-tools` | All Passive OSINT |
+| `[46]` `--domain-tools` | All Domain/Subdomain |
+| `[47]` `--recon-tools` | All Active Recon |
+| `[48]` `--cti-tools` | All CTI |
+| `[49]` `--utility-tools` | All Utilities |
+| `[50]` `--web-tools` | All Web Tools |
+| `[51]` `all` | Install Everything |
