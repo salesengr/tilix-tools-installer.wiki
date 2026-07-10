@@ -48,7 +48,7 @@ bash install_security_tools.sh shodan
 
 ---
 
-## `sd` or `dog` GLIBC Errors
+## `sd` or `doggo` GLIBC Errors
 
 `sd` uses a musl static build to avoid GLIBC requirements. If you see GLIBC errors, reinstall:
 
@@ -56,11 +56,11 @@ bash install_security_tools.sh shodan
 bash install_security_tools.sh sd
 ```
 
-`dog` compiles from cargo (no pre-built musl build available). If cargo fails, check gcc is installed:
+`doggo` (the modern DNS client that replaced the archived `dog`) also ships a musl static build, installed pre-built by default. If the pre-built download is unavailable it falls back to a cargo compile — if that fallback fails, check gcc is installed:
 
 ```bash
 which gcc || sudo apt-get install -y gcc
-bash install_security_tools.sh dog
+bash install_security_tools.sh doggo
 ```
 
 ---
